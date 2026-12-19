@@ -2,7 +2,7 @@
 
 **[Read the article](ARTICLE.md)** · [Offline reading copy](ARTICLE.html) · [First suite](cases/first.py) · [Revised suite](cases/final.py) · [Recorded outcomes](results.json)
 
-Local companion draft • Parallax Metrology • 19 December 2026
+Companion • Parallax Metrology • 19 December 2026
 
 Two regression suites each pass 11/11 while a deliberately altered calculation returns **90° instead of 0°**. [Run the counterexample](counterexample.py) to see what both missed. The separate [historical replay](replay.py) shows why the first suite also accepted two real precision errors and rejected a valid rotation.
 

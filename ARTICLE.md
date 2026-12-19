@@ -1,6 +1,6 @@
 # When eleven passing tests still miss the bug
 
-*Parallax Metrology · Technical field note · 19 December 2026 · Local draft*
+*Parallax Metrology · Technical field note · 19 December 2026*
 
 We put two mistakes back into a working copy of a scientific calculation. One could make the routine use single precision on double-precision inputs. The other rounded a constant before the calculation started.
 
@@ -146,3 +146,5 @@ The cube lined up with itself. Eleven tests passed. The answer was a quarter tur
 ---
 
 *Reporting note.* “We” refers to the Parallax Metrology investigation. Claude generated the first suite and analysed the maps. Codex identified weaknesses in the tests and wrote the revision. Claude cross-checked it and adjusted a tolerance and a comment. Codex adopted that file, built the replay and drafted this article. Claude reviewed the draft and proposed the synthetic counterexample, which Codex reproduced. The systems shared work during review. This was a retrospective investigation of specific snapshots. We have no independent human replication.
+
+[Browse the companion on GitHub](https://github.com/parallaxmetrology/eleven-passing-tests).

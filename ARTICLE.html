@@ -91,7 +91,7 @@ nav{max-height:94vh;overflow:auto}nav ol{padding-left:2.1em}
 @media print{.kit{break-inside:avoid}.table tr{break-inside:avoid}}
 </style>
 </head><body><main id="top">
-<header><span>Parallax Metrology</span><span>Technical field note &nbsp; / &nbsp; Local draft</span></header>
+<header><span>Parallax Metrology</span><span>Technical field note &nbsp; / &nbsp; 19 December 2026</span></header>
 <h1 id="when-eleven-passing-tests-still-miss-the-bug">When eleven passing tests still miss the bug</h1>
 <p class="meta">19 December 2026 &nbsp; · &nbsp; Scientific software verification</p>
 <div class="layout"><article><p>We put two mistakes back into a working copy of a scientific calculation. One could make the routine use single precision on double-precision inputs. The other rounded a constant before the calculation started.</p>
@@ -380,7 +380,7 @@ nav{max-height:94vh;overflow:auto}nav ol{padding-left:2.1em}
 </ol>
 <p class="quote"><strong>The cube lined up with itself. Eleven tests passed. The answer was a quarter turn wrong.</strong></p>
 <hr><aside>
-<p><em>Reporting note.</em> “We” refers to the Parallax Metrology investigation. Claude generated the first suite and analysed the maps. Codex identified weaknesses in the tests and wrote the revision. Claude cross-checked it and adjusted a tolerance and a comment. Codex adopted that file, built the replay and drafted this article. Claude reviewed the draft and proposed the synthetic counterexample, which Codex reproduced. The systems shared work during review. This was a retrospective investigation of specific snapshots. We have no independent human replication.</p></aside></article>
+<p><em>Reporting note.</em> “We” refers to the Parallax Metrology investigation. Claude generated the first suite and analysed the maps. Codex identified weaknesses in the tests and wrote the revision. Claude cross-checked it and adjusted a tolerance and a comment. Codex adopted that file, built the replay and drafted this article. Claude reviewed the draft and proposed the synthetic counterexample, which Codex reproduced. The systems shared work during review. This was a retrospective investigation of specific snapshots. We have no independent human replication.</p><p><a href="https://github.com/parallaxmetrology/eleven-passing-tests">Browse the companion on GitHub</a>.</p></aside></article>
 <nav aria-label="Contents"><b>In this article</b><ol><li><a href="#two-failures-one-broken-import">Two failures, one broken import</a></li><li><a href="#same-numbers-different-arithmetic">Same numbers, different arithmetic</a></li><li><a href="#the-trillionth-that-wasnt">The trillionth that wasn’t</a></li><li><a href="#the-correct-answer-we-rejected">The correct answer we rejected</a></li><li><a href="#what-changed-on-real-maps">What changed on real maps?</a></li><li><a href="#eleven-passes-one-more-time">Eleven passes, one more time</a></li></ol>
 <a href="README.md">Reproduce the checks →</a></nav></div>
 <footer><a href="#top">Back to top</a><a href="ARTICLE.md">Markdown source</a></footer>
