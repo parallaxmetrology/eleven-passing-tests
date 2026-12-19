@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 369" width="680" height="369" role="img" aria-labelledby="title desc">
+<title id="title">Four rows or four entries?</title><desc id="desc">With the identity at row 4, the old branch fills rows 0 to 3 with 0, 0, −1 and 0 respectively. The repair writes those four values across row 4. The default sign convention is used.</desc>
+<rect width="680" height="369" rx="10" fill="#f3f6f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132f39">
+<text x="30" y="36" font-size="21" font-weight="700" fill="#132f39" text-anchor="start">Assignments made at input row 4</text>
+<path d="M340 63L340 339" stroke="#c8d8d3" stroke-width="1"/>
+<text x="186" y="82" font-size="21" font-weight="700" fill="#a43614" text-anchor="middle">Release 0.3.10.1</text>
+<text x="186" y="108" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">16 cells overwritten</text>
+<text x="57" y="151" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">0</text>
+<rect x="77" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="132" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="187" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="242" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="57" y="190" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">1</text>
+<rect x="77" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="132" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="187" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="242" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="57" y="229" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">2</text>
+<rect x="77" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="132" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="187" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="242" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<text x="57" y="268" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">3</text>
+<rect x="77" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="132" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="187" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="242" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="57" y="307" font-size="18" font-weight="700" fill="#132f39" text-anchor="middle">4</text>
+<rect x="77" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="132" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="187" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="242" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="185" y="348" font-size="20" font-weight="700" fill="#132f39" text-anchor="middle">ro[j]</text>
+<text x="512" y="82" font-size="21" font-weight="700" fill="#00645a" text-anchor="middle">Repaired branch</text>
+<text x="512" y="108" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">4 cells written</text>
+<text x="383" y="151" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">0</text>
+<rect x="403" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="190" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">1</text>
+<rect x="403" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="229" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">2</text>
+<rect x="403" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="268" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">3</text>
+<rect x="403" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="307" font-size="18" font-weight="700" fill="#132f39" text-anchor="middle">4</text>
+<rect x="403" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="428" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="458" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="483" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="513" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="538" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="568" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="593" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="511" y="348" font-size="20" font-weight="700" fill="#132f39" text-anchor="middle">ro[4, j]</text>
+</g></svg>

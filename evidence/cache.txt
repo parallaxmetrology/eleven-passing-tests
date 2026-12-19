@@ -1,0 +1,8 @@
+Process 1
+eu2quL cache hits 0 misses 1
+as returned equal True identical True result float64
+as views equal True identical False result float32
+Process 2
+eu2quL cache hits 1 misses 0
+as returned equal True identical False result float32
+as views equal True identical False result float32

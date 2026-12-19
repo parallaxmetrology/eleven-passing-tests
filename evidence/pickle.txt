@@ -1,0 +1,6 @@
+original: == float64 True, is float64 True
+restored: == float64 True, is float64 False
+original + original -> float64
+original + restored -> float64
+restored + original -> float64
+restored + restored -> float32

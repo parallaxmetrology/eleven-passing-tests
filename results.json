@@ -1,0 +1,338 @@
+{
+  "release": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[10-5]": "AssertionError",
+      "test_qu2ro_identity_in_batch[10-9]": "AssertionError",
+      "test_qu2ro_identity_in_batch[1000-500]": "AssertionError",
+      "test_qu2ro_near_identity_from_ang_file": "AssertionError",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "AssertionError",
+      "test_om2eu_worked_example_Phi_180": "AssertionError",
+      "test_misorientation_imports": "ModuleNotFoundError:rotlib",
+      "test_misorientcubic_quick_keeps_float64": "ModuleNotFoundError:rotlib"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float64--1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float32-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float32--1]": "AssertionError",
+      "test_qu2ro_rounded_four_pi": "AssertionError",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "AssertionError",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "AssertionError",
+      "test_misorientation_imports": "ModuleNotFoundError:rotlib",
+      "test_misorientcubic_quick_precision": "ModuleNotFoundError:rotlib"
+    }
+  },
+  "develop": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "AssertionError",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "AssertionError",
+      "test_om2eu_worked_example_Phi_180": "AssertionError",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "AssertionError",
+      "test_om2eu_at_poles[float64-1e-10-180]": "AssertionError",
+      "test_om2eu_at_poles[float32-0.0001-0]": "AssertionError",
+      "test_om2eu_at_poles[float32-0.0001-180]": "AssertionError",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "corrected": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "old_dtype": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "AssertionError"
+    }
+  },
+  "old_sqrt": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "AssertionError"
+    }
+  },
+  "both_precision": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "AssertionError"
+    }
+  },
+  "row_overwrite": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[10-5]": "AssertionError",
+      "test_qu2ro_identity_in_batch[10-9]": "AssertionError",
+      "test_qu2ro_identity_in_batch[1000-500]": "AssertionError",
+      "test_qu2ro_near_identity_from_ang_file": "AssertionError",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float64--1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float32-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float32--1]": "AssertionError",
+      "test_qu2ro_rounded_four_pi": "AssertionError",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "wrong_zero_sign": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "AssertionError",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "AssertionError",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "AssertionError",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "wrong_pi_sign": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "AssertionError",
+      "test_om2eu_worked_example_Phi_180": "AssertionError",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "AssertionError",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "AssertionError",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "bad_identity": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float64--1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float32-1]": "AssertionError",
+      "test_qu2ro_identity_in_batch[float32--1]": "AssertionError",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "other_axis": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  },
+  "other_angles": {
+    "first": {
+      "test_qu2ro_identity_in_batch[10-0]": "pass",
+      "test_qu2ro_identity_in_batch[10-1]": "pass",
+      "test_qu2ro_identity_in_batch[10-5]": "pass",
+      "test_qu2ro_identity_in_batch[10-9]": "pass",
+      "test_qu2ro_identity_in_batch[1000-500]": "pass",
+      "test_qu2ro_near_identity_from_ang_file": "pass",
+      "test_om2eu_round_trip_at_special_Phi[0.0]": "pass",
+      "test_om2eu_round_trip_at_special_Phi[3.141592653589793]": "pass",
+      "test_om2eu_worked_example_Phi_180": "AssertionError",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_keeps_float64": "pass"
+    },
+    "final": {
+      "test_qu2ro_identity_in_batch[float64-1]": "pass",
+      "test_qu2ro_identity_in_batch[float64--1]": "pass",
+      "test_qu2ro_identity_in_batch[float32-1]": "pass",
+      "test_qu2ro_identity_in_batch[float32--1]": "pass",
+      "test_qu2ro_rounded_four_pi": "pass",
+      "test_om2eu_at_poles[float64-1e-10-0]": "pass",
+      "test_om2eu_at_poles[float64-1e-10-180]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-0]": "pass",
+      "test_om2eu_at_poles[float32-0.0001-180]": "pass",
+      "test_misorientation_imports": "pass",
+      "test_misorientcubic_quick_precision": "pass"
+    }
+  }
+}

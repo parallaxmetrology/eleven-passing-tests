@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Two regression suites, a cube and a 90° error. A reproducible PyEBSDIndex case study about testing numerical software.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>When eleven passing tests still miss the bug | Parallax Metrology</title>
+<style>
+:root {--ink:#152c34;--teal:#00655d;--rule:#cbd7d3;--paper:#fbfaf6;--muted:#496467}
+*{box-sizing:border-box}
+body{font:20px/1.62 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);margin:0}
+main{width:min(92%,1040px);margin:0 auto 6em}
+header,footer,nav,aside,table,h2{font-family:system-ui,sans-serif}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;letter-spacing:.06em;font-size:13px;font-weight:630}
+header{padding:27px 0 20px;border-bottom:2px solid var(--ink);text-transform:uppercase}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header span:first-child:before{content:"";display:inline-block;width:20px;height:20px;border:2px solid var(--teal);box-shadow:inset 0 0 0 4px var(--paper);background:var(--teal);border-radius:100%}
+header span:last-child{color:var(--teal)}
+h1{font:normal clamp(2.3rem,6.3vw,4.95rem)/1.02 Georgia,serif;letter-spacing:-.052em;max-width:18ch;margin:.7em 0 .32em;text-wrap:balance}
+.meta{color:var(--muted);font:540 14px/1.5 system-ui,sans-serif;margin:0 0 3em;letter-spacing:.035em}
+.layout{display:grid;grid-template-columns:minmax(0,700px) minmax(0,243px);gap:7%}
+article{min-width:0}
+article>p:first-child{font-size:1.16em;line-height:1.48;margin-top:0}
+h2{font-size:1.51em;line-height:1.2;letter-spacing:-.037em;margin:2em 0 .66em;scroll-margin-top:1em;break-after:avoid}
+p{margin:0 0 1.1em;orphans:3;widows:3}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.16em}
+a:hover{color:#94351d}a:focus-visible{outline:2px solid var(--teal)}
+nav{position:sticky;align-self:start;top:2em;font-size:13px;line-height:1.48;border-top:1px solid var(--rule);padding-top:1.25em}
+nav b{letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+nav ol{padding-left:1.6em;list-style-type:decimal-leading-zero;color:var(--muted)}
+nav li{margin-bottom:.64em;padding-left:.35em}nav a{text-decoration:none}
+nav>a{display:block;border-top:1px solid var(--rule);padding-top:1em;font-weight:bold}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{font-size:.82em;overflow-wrap:anywhere}
+pre{padding:1.1em 1.3em;background:#e9f0ec;border-left:3px solid var(--teal);font-size:.86em;line-height:1.48;overflow:auto;break-inside:avoid}
+pre code{overflow-wrap:normal}
+pre.python{background:#142f38;color:#eef7f2}
+li{margin-bottom:.4em}
+.table{overflow:auto;break-inside:avoid}
+table{font-size:.765em;line-height:1.45;border-collapse:collapse;width:100%;margin:.45em 0 1.7em;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.6em;border-bottom:1px solid var(--rule)}
+th{border-top:2px solid var(--ink);font-weight:650}
+tbody tr:nth-child(even){background:#f2f4ee}
+td[style]{color:var(--teal);font-weight:650}
+.quote{font-size:1.28em;line-height:1.32;padding:1em 0;border-block:1px solid var(--rule);color:var(--teal);break-inside:avoid}
+.quote strong{font-weight:normal}.emphasis{font-style:italic;color:var(--teal)}
+hr{border:none;border-top:1px solid var(--rule);margin:2em 0 1.4em}
+aside{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding-top:1em;margin-top:3em}
+@media(max-width:920px){.layout{display:block}nav{display:none}main{max-width:690px;width:89%}body{font-size:18px}header{font-size:11px}.meta{margin-bottom:2em}th,td{padding:.49em}}
+@media print{body{background:white;font-size:11pt}.layout{display:block}nav,footer{display:none}main{width:100%;margin:0}h1{font-size:34pt}h2{margin-top:1em}pre,pre.python{white-space:pre-wrap;background:#eee;color:#111}.meta{margin-bottom:1em}a{color:inherit}aside{font-size:9pt}}
+
+figure{margin:1.55em 0 1.8em;break-inside:avoid}
+figure svg{display:block;width:100%;height:auto}
+figcaption,.t1+p{font:normal 15px/1.45 system-ui,sans-serif;color:var(--muted);margin:.7em 0 0}
+.t1+p{margin:.1em 0 1.65em}.t1 table{margin-bottom:.55em}
+.t1 th:nth-child(n+2),.t1 td:nth-child(n+2){text-align:center;font-weight:650;white-space:nowrap}
+.t1 td.ok{background:#dfefea;color:#00574c}.t1 td.miss{background:#fbe6d8;color:#8e3415}
+.t1 td+td{border-left:2px solid var(--paper)}
+.t2 td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.t2 th{vertical-align:bottom}
+.t3 td[style]{color:var(--ink)}.t3 th{vertical-align:bottom}
+nav a:hover{text-decoration:underline}
+article>p:first-child{margin-bottom:.88em}
+.quote{font-size:1.43em;letter-spacing:-.02em;line-height:1.21;padding:.6em 0;margin:.7em 0 1em}
+article li::marker{color:var(--teal);font-weight:bold}
+pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){main{width:91%}h2{font-size:1.37em}pre{font-size:.81em;padding:1em .7em}
+th,td{padding:.55em .28em}table{font-size:13.5px;line-height:1.38}
+.t2 td{white-space:normal}.t2 th,.t3 th{overflow-wrap:anywhere}
+.t1 th:nth-child(n+2){white-space:normal}.t1 th:nth-child(n+2),.t1 td:nth-child(n+2){min-width:5em}
+figcaption,.t1+p{font-size:14px}}
+@media print{figure svg{max-height:66mm}.table{overflow:visible}figure,.table{break-inside:avoid}.quote{font-size:15pt}h2,figcaption{break-after:avoid}p{widows:2;orphans:2}table{font-size:9pt}}
+
+th{vertical-align:bottom}.table td[style]{color:var(--ink)}
+.t1 .ok,.t1 .miss{font-weight:750}.t1 th:nth-child(n+2),.t1 td:nth-child(n+2){text-align:center!important}
+.t4 td:last-child{font-size:1.18em;font-weight:750;color:var(--teal);background:#dfefea}
+.t4 tr:last-child td:last-child,.t2 tr:last-child td:last-child{background:#fbe6d8;color:#8e3415}
+.t2+p{font:normal 15px/1.45 system-ui,sans-serif;color:var(--muted);margin:.1em 0 1.65em}
+.t2 table{margin-bottom:.55em}.t4 th,.t4 td{vertical-align:middle}
+.t4 td:not(:first-child){white-space:nowrap}
+nav{max-height:94vh;overflow:auto}nav ol{padding-left:2.1em}
+.kit{margin:2em 0 0;background:#e8efed;padding:1.4em;border-radius:.35em;font:16px/1.55 system-ui,sans-serif}
+.kit h2{margin:0 0 .5em}.kit p:last-child{margin-bottom:0}
+@media(max-width:560px){.t3 td{font-size:12.5px}.t3 table,.t4 table{table-layout:fixed}
+.t4 th:first-child{width:34%}.t4 th:nth-child(2){width:14%}.t4 th:last-child{width:28%}
+.t4 th{overflow-wrap:anywhere}.t4 th,.t3 th{font-size:12px}.t2+p{font-size:14px}
+.t4 td:last-child{font-size:16px}.t1 th:nth-child(n+2),.t1 td:nth-child(n+2){min-width:4em}}
+@media print{.kit{break-inside:avoid}.table tr{break-inside:avoid}}
+</style>
+</head><body><main id="top">
+<header><span>Parallax Metrology</span><span>Technical field note &nbsp; / &nbsp; Local draft</span></header>
+<h1 id="when-eleven-passing-tests-still-miss-the-bug">When eleven passing tests still miss the bug</h1>
+<p class="meta">19 December 2026 &nbsp; · &nbsp; Scientific software verification</p>
+<div class="layout"><article><p>We put two mistakes back into a working copy of a scientific calculation. One could make the routine use single precision on double-precision inputs. The other rounded a constant before the calculation started.</p>
+<p class="quote"><strong>All eleven regression tests passed.</strong></p>
+<p>Then we gave the software a different way to write a perfectly good answer. One test failed.</p>
+<p>We were preparing tests for PyEBSDIndex, an open-source package that helps materials scientists map the orientation of crystals in a sample. We had <a href="https://github.com/USNavalResearchLaboratory/PyEBSDIndex/issues/85">reported four problems</a> in version 0.3.10.1. Before offering tests to the maintainer, we wanted to know which mistakes the tests would catch if someone made them again.</p>
+<p>Claude wrote the <a href="cases/first.py">first suite</a>. Codex reviewed it and wrote the <a href="cases/final.py">revised suite</a>, which Claude checked and adjusted. We kept both versions. Here’s what happened when we ran them against the same code.</p>
+<div class="table t1"><table>
+<thead>
+<tr>
+<th scope="col">Code under test</th>
+<th scope="col" style="text-align: right;">First suite</th>
+<th scope="col" style="text-align: right;">Revised suite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release 0.3.10.1</td>
+<td style="text-align: right;">2/11</td>
+<td style="text-align: right;">2/11</td>
+</tr>
+<tr>
+<td>Unreleased development snapshot</td>
+<td style="text-align: right;">8/11</td>
+<td style="text-align: right;">7/11</td>
+</tr>
+<tr>
+<td>Locally corrected copy</td>
+<td style="text-align: right;">11/11</td>
+<td style="text-align: right;">11/11</td>
+</tr>
+<tr>
+<td>Both precision errors restored</td>
+<td class="miss" style="text-align: right;">11/11</td>
+<td class="ok" style="text-align: right;">10/11</td>
+</tr>
+<tr>
+<td>Equivalent angles substituted</td>
+<td class="miss" style="text-align: right;">10/11</td>
+<td class="ok" style="text-align: right;">11/11</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Cells count passing cases. The last two rows are separate edits to the corrected copy. We wanted the tests to fail on the first edit and pass on the second.</em></p>
+<h2 id="two-failures-one-broken-import">Two failures, one broken import</h2>
+<p>Of the nine failures in the first suite on the release, two looked especially convincing. The test for loading a Python module failed. So did the test for the precision of the calculation inside it. Both passed on the development snapshot.</p>
+<p>The precision test had stopped at the import statement. It had never reached the calculation.</p>
+<p>That mattered for users, too. In a normal installation of 0.3.10.1, the broken import blocked this route to the precision errors. To measure them we first had to get the module to load. The <a href="https://github.com/USNavalResearchLaboratory/PyEBSDIndex/issues/85">original report</a> recorded a maximum angular difference of about 0.00006° over 500 random pairs. We have no evidence of a change in a materials decision.</p>
+<p>To find out why all eleven tests passed once we restored the two precision errors, we put the faulty lines back one at a time.</p>
+<h2 id="same-numbers-different-arithmetic">Same numbers, different arithmetic</h2>
+<p>Electron backscatter diffraction (EBSD) gives scientists a way to compare neighbouring crystals. How far would you have to turn one to line it up with the other? For a cubic crystal, symmetry matters. Give an unmarked cube a quarter turn about an axis through the centres of two opposite faces. It looks exactly as it did before.</p>
+<p>PyEBSDIndex’s <code>misorientcubic_quick</code> accounts for that symmetry. Before doing any arithmetic, the old code chose a number format. It used double precision if either input passed this check, shown for the first input.</p>
+<pre class="python"><code>q1.dtype is np.dtype(&quot;float64&quot;)</code></pre>
+<p>A NumPy array’s <code>dtype</code> describes how it stores numbers. Two descriptions can be equal without being the same object. Python’s <code>is</code> asks whether they are the same object. <a href="https://numpy.org/doc/stable/reference/arrays.dtypes.html">NumPy recommends equality</a> for this comparison.</p>
+<p>Our test generated random rotations. Their format descriptions happened to be the very objects the old code expected.</p>
+<p>Try saving an array to bytes with Python’s <code>pickle</code> and reading it back. On our machine, every number survived. The float64 description came back as a different object. With the old comparison restored, we got these <a href="evidence/pickle.txt">results</a>.</p>
+<div class="table t2"><table>
+<thead>
+<tr>
+<th scope="col">First input</th>
+<th scope="col">Second input</th>
+<th scope="col">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>Original</td>
+<td>float64</td>
+</tr>
+<tr>
+<td>Original</td>
+<td>Restored</td>
+<td>float64</td>
+</tr>
+<tr>
+<td>Restored</td>
+<td>Original</td>
+<td>float64</td>
+</tr>
+<tr>
+<td>Restored</td>
+<td>Restored</td>
+<td><strong>float32</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Both inputs were float64 in every row. One original input was enough to hide the mistake.</em></p>
+<p>The package’s own conversion routine gave us another way to see it. Numba compiles numerical code and can save it for reuse. In a fresh process that compiled the conversion, the subsequent calculation returned float64. In a second process that loaded the compiled code from cache, the same input angles led to float32.</p>
+<p>The <a href="cache_probe.py">cache probe</a> and <a href="pickle_probe.py">pickle example</a> demonstrate the same bad assumption. We don’t know the cache state during the original report. The revised test deliberately gives both inputs a format description equal to the usual float64 description but distinct from it.</p>
+<h2 id="the-trillionth-that-wasnt">The trillionth that wasn’t</h2>
+<p>Even when the routine chose double precision, it rounded √2 to single precision. Our first test seemed to allow an error of just one trillionth.</p>
+<pre class="python"><code>np.testing.assert_allclose(
+    np.linalg.norm(out, axis=-1),
+    1.0, atol=1e-12
+)</code></pre>
+<p>Each output is a quaternion, four numbers representing a rotation. For a unit quaternion the square root of the sum of their squares should equal one. We set the absolute tolerance, <code>atol</code>. We left the relative tolerance, <code>rtol</code>, at its default of 10⁻⁷. At an expected value of one, the allowances add up to 10⁻¹² + 10⁻⁷, about <strong>100,000 times</strong> what we intended.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 248" width="680" height="248" role="img" aria-labelledby="tolerance-title tolerance-desc">
+<title id="tolerance-title">The rounding error fell within the old tolerance</title><desc id="tolerance-desc">For a norm of one, the intended limit was 1e-12. The observed error was 1.71e-8. The original test allowed about 1e-7. Positions are logarithmic.</desc>
+<rect width="680" height="248" rx="10" fill="#f3f6f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132f39">
+<text x="30" y="36" font-size="21" font-weight="700" fill="#132f39" text-anchor="start">Absolute error in quaternion length</text>
+<rect x="80" y="109" width="520" height="17" rx="4" fill="#edcfbc"/>
+<path d="M80 108L80 137" stroke="#132f39" stroke-width="2"/>
+<text x="80" y="161" font-size="21" font-weight="400" fill="#132f39" text-anchor="middle">10⁻¹²</text>
+<path d="M184 108L184 137" stroke="#496268" stroke-width="2"/>
+<text x="184" y="161" font-size="21" font-weight="400" fill="#132f39" text-anchor="middle">10⁻¹¹</text>
+<path d="M288 108L288 137" stroke="#496268" stroke-width="2"/>
+<text x="288" y="161" font-size="21" font-weight="400" fill="#132f39" text-anchor="middle">10⁻¹⁰</text>
+<path d="M392 108L392 137" stroke="#496268" stroke-width="2"/>
+<text x="392" y="161" font-size="21" font-weight="400" fill="#132f39" text-anchor="middle">10⁻⁹</text>
+<path d="M496 108L496 137" stroke="#496268" stroke-width="2"/>
+<text x="496" y="161" font-size="21" font-weight="400" fill="#132f39" text-anchor="middle">10⁻⁸</text>
+<path d="M600 108L600 137" stroke="#132f39" stroke-width="2"/>
+<text x="600" y="161" font-size="21" font-weight="400" fill="#132f39" text-anchor="middle">10⁻⁷</text>
+<path d="M520.23 80L520.23 117" stroke="#a43614" stroke-width="3"/>
+<circle cx="520.23" cy="117" r="8" fill="#a43614" stroke="#fff" stroke-width="2"/>
+<text x="535.23" y="73" font-size="20" font-weight="700" fill="#a43614" text-anchor="end">Measured  1.71 × 10⁻⁸</text>
+<text x="80" y="198" font-size="20" font-weight="700" fill="#00645a" text-anchor="middle">Intended</text>
+<text x="80" y="222" font-size="19" font-weight="400" fill="#00645a" text-anchor="middle">limit</text>
+<text x="600" y="198" font-size="20" font-weight="700" fill="#132f39" text-anchor="middle">Effective</text>
+<text x="600" y="222" font-size="19" font-weight="400" fill="#132f39" text-anchor="middle">limit ≈ 10⁻⁷</text>
+<text x="340" y="204" font-size="19" font-weight="700" fill="#a43614" text-anchor="middle">Passed the first check</text>
+<text x="340" y="226" font-size="18" font-weight="400" fill="#00645a" text-anchor="middle">Failed the revised check</text>
+</g></svg><figcaption>Each interval represents a tenfold increase in error. The dot shows the result with only the rounded √2 restored.</figcaption></figure>
+<p>For the cube’s quarter turn, symmetry leaves zero rotation. With the rounded constant, the <a href="evidence/examples.txt">length error</a> was about 1.71 × 10⁻⁸. The original assertion let it through. The revised one sets <code>rtol=0</code>.</p>
+<p>A quaternion can be slightly too long and still describe the right rotation after normalization. So the revised test also checks the first component, which encodes half the angle. A 30° turn about the same axis should give cos 15° for that component. A routine that always reported zero rotation would get the quarter turn right and this one wrong. The new test can still miss a wrong axis. It also assumes a positive first component, even though reversing all four signs preserves the rotation.</p>
+<h2 id="the-correct-answer-we-rejected">The correct answer we rejected</h2>
+<p>Another reported problem involved converting a rotation matrix into three Euler angles. Think of the angles as instructions for three successive turns. At two values of the middle angle, Φ, the instructions become redundant. In the <a href="https://doi.org/10.1088/0965-0393/23/8/083501">passive Bunge convention</a>, the outer angles combine into a sum at 0° and a difference at 180°.</p>
+<p>The maintainer responded within a week and expected fixes in 0.3.11. Our first search missed <a href="https://github.com/drowenhorst-nrl/PyEBSDIndex/commit/a94453354ed52c491bd917373809356066fbdf5c">work on his development fork</a>. The <a href="https://github.com/drowenhorst-nrl/PyEBSDIndex/tree/58030a23226eb68757582ef1a17ac7a288dbc8f5">unreleased snapshot</a> passed our import, precision and batch checks. The angle conversion, <code>om2eu</code>, still needed attention.</p>
+<div class="table t3"><table>
+<thead>
+<tr>
+<th scope="col">Input in degrees</th>
+<th scope="col">Release</th>
+<th scope="col">Fork 58030a23</th>
+<th scope="col">Local correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(30, 0, 50)</td>
+<td>(80, 0, 0)</td>
+<td>(280, 0, 0)</td>
+<td>(80, 0, 0)</td>
+</tr>
+<tr>
+<td>(30, 180, 50)</td>
+<td>(20, 180, 0)</td>
+<td>(20, 180, 0)</td>
+<td>(340, 180, 0)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The release negated the combined angle at 180°. The development edit added a minus sign at 0° and left the existing one at 180°. On those inputs the development rotations were off by 160° and 40°. Removing both signs locally brought both errors to zero at six decimal places. We <a href="https://github.com/USNavalResearchLaboratory/PyEBSDIndex/issues/85#issuecomment-7866695189">reported the examples and offered tests</a>.</p>
+<p>Our own error sat a few lines below a comment explaining the ambiguity. One test compared rotations. The next demanded exactly (340°, 180°, 0°).</p>
+<p>Try putting zero in the first position instead.</p>
+<ul>
+<li>(340°, 180°, 0°) gives <strong>340° − 0° = 340°</strong>.</li>
+<li>(0°, 180°, 20°) gives <strong>0° − 20° = −20°</strong>.</li>
+</ul>
+<p>The answers differ by a full turn. The first suite rejected the second answer. We had silently added a requirement about how to write it. The revised test builds matrices independently and compares the rotations.</p>
+<h2 id="what-changed-on-real-maps">What changed on real maps?</h2>
+<p>On 52 readable EBSD maps, the release’s <a href="evidence/map-angles.csv">matrix round trip</a> recorded no angular error over 0.01°. Only four of 51,457,657 rows had Φ within 0.0001 radians of 180°. We didn’t run the development snapshot on those maps.</p>
+<p>A separate conversion, <code>qu2ro</code>, showed why the way you call a function can matter. Imagine converting five rotations in one call. The first four are identical. Each answer needs four numbers, three for the axis and one for the tangent of half the angle. The fifth is the identity, a turn of zero degrees. Appending it should leave the first four answers alone.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 369" width="680" height="369" role="img" aria-labelledby="batch-title batch-desc">
+<title id="batch-title">Four rows or four entries?</title><desc id="batch-desc">With the identity at row 4, the old branch fills rows 0 to 3 with 0, 0, −1 and 0 respectively. The repair writes those four values across row 4. The default sign convention is used.</desc>
+<rect width="680" height="369" rx="10" fill="#f3f6f3"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#132f39">
+<text x="30" y="36" font-size="21" font-weight="700" fill="#132f39" text-anchor="start">Assignments made at input row 4</text>
+<path d="M340 63L340 339" stroke="#c8d8d3" stroke-width="1"/>
+<text x="186" y="82" font-size="21" font-weight="700" fill="#a43614" text-anchor="middle">Release 0.3.10.1</text>
+<text x="186" y="108" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">16 cells overwritten</text>
+<text x="57" y="151" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">0</text>
+<rect x="77" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="132" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="187" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="242" y="128" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="152" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="57" y="190" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">1</text>
+<rect x="77" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="132" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="187" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="242" y="167" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="191" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="57" y="229" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">2</text>
+<rect x="77" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="132" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="187" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="242" y="206" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="230" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<text x="57" y="268" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">3</text>
+<rect x="77" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="102" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="132" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="157" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="187" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="212" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="242" y="245" width="50" height="34" rx="4" fill="#a43614"/>
+<text x="267" y="269" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="57" y="307" font-size="18" font-weight="700" fill="#132f39" text-anchor="middle">4</text>
+<rect x="77" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="132" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="187" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="242" y="284" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="185" y="348" font-size="20" font-weight="700" fill="#132f39" text-anchor="middle">ro[j]</text>
+<text x="512" y="82" font-size="21" font-weight="700" fill="#00645a" text-anchor="middle">Repaired branch</text>
+<text x="512" y="108" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">4 cells written</text>
+<text x="383" y="151" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">0</text>
+<rect x="403" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="128" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="190" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">1</text>
+<rect x="403" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="167" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="229" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">2</text>
+<rect x="403" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="206" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="268" font-size="18" font-weight="400" fill="#496268" text-anchor="middle">3</text>
+<rect x="403" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="458" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="513" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<rect x="568" y="245" width="50" height="34" rx="4" fill="#dce5e2"/>
+<text x="383" y="307" font-size="18" font-weight="700" fill="#132f39" text-anchor="middle">4</text>
+<rect x="403" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="428" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="458" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="483" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<rect x="513" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="538" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">−1</text>
+<rect x="568" y="284" width="50" height="34" rx="4" fill="#00645a"/>
+<text x="593" y="308" font-size="21" font-weight="700" fill="white" text-anchor="middle">0</text>
+<text x="511" y="348" font-size="20" font-weight="700" fill="#132f39" text-anchor="middle">ro[4, j]</text>
+</g></svg><figcaption>Rows start at zero. The highlighted cells show the writes made while processing the fifth rotation.</figcaption></figure>
+<p>Each call had its own first four rows at risk. In this serial loop, later iterations could overwrite earlier damage. We had initially said that putting the identity first hid the bug entirely. It spared the other rows. The identity row itself differed from the repaired output, and our first test skipped it. Put the identity second and the first answer stays damaged.</p>
+<p>We called the release directly on the same maps, keeping every input in order. Half contained at least one near-identity rotation. Among the 23,994,254 rows outside that category, a separate calculation found <a href="evidence/maps.csv">34 mismatches</a> with one call per map and <strong>3,340</strong> with calls of up to 10,000 rows. Both batch boundaries and the positions of the triggering inputs mattered.</p>
+<p>Our first checker used too narrow a threshold for identity and mistook two ways of representing a 180° turn for different rotations. We corrected both errors. We also withdrew a suggestion that thread scheduling explained the differences. We found no call to <code>qu2ro</code> in the indexing path we inspected. The supplied summaries let readers check the arithmetic. The raw maps are omitted because we haven’t established permission to redistribute them.</p>
+<h2 id="eleven-passes-one-more-time">Eleven passes, one more time</h2>
+<p>Putting mistakes into code to check whether tests detect them is called <a href="https://doi.org/10.1109/TSE.2010.62">mutation testing</a>. We isolated five errors from the historical code. The first suite caught the batch overwrite and both sign errors. The revised suite caught all five, including both precision errors. We knew those examples when we wrote the revision.</p>
+<p>During review, Claude proposed a different experiment. Take the locally corrected routine and disable one comparison it uses to choose the smallest rotation allowed by cubic symmetry. <strong>We introduced this fault ourselves.</strong></p>
+<p>Now stand a cube on one corner. Imagine a line passing through that corner and the diagonally opposite one. Turn the cube 120° about that line. The three faces meeting at the corner trade places. The cube lines up with itself again.</p>
+<div class="table t4"><table>
+<thead>
+<tr>
+<th scope="col">Implementation</th>
+<th scope="col" style="text-align: right;">First suite</th>
+<th scope="col" style="text-align: right;">Revised suite</th>
+<th scope="col" style="text-align: right;">Remaining turn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Locally corrected</td>
+<td style="text-align: right;">11/11</td>
+<td style="text-align: right;">11/11</td>
+<td style="text-align: right;">0°</td>
+</tr>
+<tr>
+<td>One comparison disabled</td>
+<td style="text-align: right;">11/11</td>
+<td style="text-align: right;">11/11</td>
+<td style="text-align: right;"><strong>90°</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The revised precision test checked turns about a face axis. It never asked about a body diagonal. The <a href="counterexample.py">separate experiment</a> runs both archived suites unchanged, then asks that one extra question. You can <a href="README.md">reproduce the result</a> without the maps.</p>
+<p>Before offering another regression test, we’ll ask three questions.</p>
+<ol type="1">
+<li><strong>Where did it fail?</strong> Did it reach the calculation?</li>
+<li><strong>What could slip through?</strong> Can it catch the specific mistake with everything else working?</li>
+<li><strong>What else should pass?</strong> Would it accept a different way to express the same answer?</li>
+</ol>
+<p class="quote"><strong>The cube lined up with itself. Eleven tests passed. The answer was a quarter turn wrong.</strong></p>
+<hr><aside>
+<p><em>Reporting note.</em> “We” refers to the Parallax Metrology investigation. Claude generated the first suite and analysed the maps. Codex identified weaknesses in the tests and wrote the revision. Claude cross-checked it and adjusted a tolerance and a comment. Codex adopted that file, built the replay and drafted this article. Claude reviewed the draft and proposed the synthetic counterexample, which Codex reproduced. The systems shared work during review. This was a retrospective investigation of specific snapshots. We have no independent human replication.</p></aside></article>
+<nav aria-label="Contents"><b>In this article</b><ol><li><a href="#two-failures-one-broken-import">Two failures, one broken import</a></li><li><a href="#same-numbers-different-arithmetic">Same numbers, different arithmetic</a></li><li><a href="#the-trillionth-that-wasnt">The trillionth that wasn’t</a></li><li><a href="#the-correct-answer-we-rejected">The correct answer we rejected</a></li><li><a href="#what-changed-on-real-maps">What changed on real maps?</a></li><li><a href="#eleven-passes-one-more-time">Eleven passes, one more time</a></li></ol>
+<a href="README.md">Reproduce the checks →</a></nav></div>
+<footer><a href="#top">Back to top</a><a href="ARTICLE.md">Markdown source</a></footer>
+</main></body></html>

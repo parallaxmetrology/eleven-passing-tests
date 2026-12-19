@@ -1,0 +1,4 @@
+120° about [111] versus identity, expected cubic misorientation 0°
+Corrected: first 11/11, revised 11/11, returned 0.000000°, extra zero-angle check PASS
+Candidate disabled (synthetic): first 11/11, revised 11/11, returned 90.000000°, extra zero-angle check FAIL
+Reproduced the blind spot. The extra check is separate from both suites.

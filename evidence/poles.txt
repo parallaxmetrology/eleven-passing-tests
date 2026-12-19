@@ -1,0 +1,18 @@
+develop
+  0° float32 p=+1  fixed min 1.14716  fixed max 1.96961  random max 2
+  0° float32 p=-1  fixed min 1.14716  fixed max 1.96961  random max 2
+  0° float64 p=+1  fixed min 1.14715  fixed max 1.96962  random max 2
+  0° float64 p=-1  fixed min 1.14715  fixed max 1.96962  random max 2
+180° float32 p=+1  fixed min 0.684035  fixed max 1.93185  random max 2
+180° float32 p=-1  fixed min 0.684035  fixed max 1.93185  random max 2
+180° float64 p=+1  fixed min 0.68404  fixed max 1.93185  random max 2
+180° float64 p=-1  fixed min 0.68404  fixed max 1.93185  random max 2
+corrected
+  0° float32 p=+1  fixed min 1.28014e-05  fixed max 1.87831e-05  random max 2.12343e-05
+  0° float32 p=-1  fixed min 1.28014e-05  fixed max 1.87831e-05  random max 2.12343e-05
+  0° float64 p=+1  fixed min 8.65974e-15  fixed max 5.43454e-14  random max 5.67324e-14
+  0° float64 p=-1  fixed min 8.65974e-15  fixed max 5.43454e-14  random max 5.67324e-14
+180° float32 p=+1  fixed min 3.08833e-06  fixed max 6.27898e-06  random max 2.11812e-05
+180° float32 p=-1  fixed min 3.08833e-06  fixed max 6.27898e-06  random max 2.11812e-05
+180° float64 p=+1  fixed min 6.77236e-15  fixed max 1.34337e-14  random max 2.88658e-14
+180° float64 p=-1  fixed min 6.77236e-15  fixed max 1.34337e-14  random max 2.88658e-14

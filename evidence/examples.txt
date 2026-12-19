@@ -1,0 +1,51 @@
+
+release
+Changed non-identity rows [0, 1, 2, 3]
+Returned Euler angles (degrees) [[80.0, 0.0, 0.0], [20.0, 180.0, 0.0]]
+Rotation errors (degrees) [0.0, 40.0]
+Import blocked both misorientation cases
+
+develop
+Changed non-identity rows []
+Returned Euler angles (degrees) [[280.0, 0.0, 0.0], [20.0, 180.0, 0.0]]
+Rotation errors (degrees) [160.0, 40.0]
+Result dtype float64 scalar 0.9999999999999998
+Absolute norm error 2.22e-16
+Within atol=1e-12, rtol=1e-07? True
+Within atol=1e-12, rtol=0? True
+
+corrected
+Changed non-identity rows []
+Returned Euler angles (degrees) [[80.0, 0.0, 0.0], [340.0, 180.0, 0.0]]
+Rotation errors (degrees) [0.0, 0.0]
+Result dtype float64 scalar 0.9999999999999998
+Absolute norm error 2.22e-16
+Within atol=1e-12, rtol=1e-07? True
+Within atol=1e-12, rtol=0? True
+
+old_dtype
+Changed non-identity rows []
+Returned Euler angles (degrees) [[80.0, 0.0, 0.0], [340.0, 180.0, 0.0]]
+Rotation errors (degrees) [0.0, 0.0]
+Result dtype float32 scalar 0.9999999403953552
+Absolute norm error 5.96e-08
+Within atol=1e-12, rtol=1e-07? True
+Within atol=1e-12, rtol=0? False
+
+old_sqrt
+Changed non-identity rows []
+Returned Euler angles (degrees) [[80.0, 0.0, 0.0], [340.0, 180.0, 0.0]]
+Rotation errors (degrees) [0.0, 0.0]
+Result dtype float64 scalar 1.0000000171142713
+Absolute norm error 1.71e-08
+Within atol=1e-12, rtol=1e-07? True
+Within atol=1e-12, rtol=0? False
+
+other_angles
+Changed non-identity rows []
+Returned Euler angles (degrees) [[0.0, 0.0, 80.0], [0.0, 180.0, 20.0]]
+Rotation errors (degrees) [0.0, 0.0]
+Result dtype float64 scalar 0.9999999999999998
+Absolute norm error 2.22e-16
+Within atol=1e-12, rtol=1e-07? True
+Within atol=1e-12, rtol=0? True
